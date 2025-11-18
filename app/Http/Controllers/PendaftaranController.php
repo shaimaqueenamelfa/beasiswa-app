@@ -14,7 +14,7 @@ class PendaftaranController extends Controller
 
     public function create()
     {
-        $ipk = 3.5; // konstanta IPK otomatis
+        $ipk = 3.2; // konstanta IPK otomatis
         return view('daftar', compact('ipk'));
     }
 
@@ -25,11 +25,17 @@ class PendaftaranController extends Controller
             'email' => 'required|email',
             'no_hp' => 'required|numeric',
             'semester' => 'required|integer|min:1|max:8',
-            'beasiswa' => 'nullable',
-            'berkas' => 'nullable|file'
+            'beasiswa' => 'required',
+            'berkas' => 'required|file|max:2048'
         ]);
 
-        $ipk = 3.4; // asumsi IPK tetap
+        // IPK otomatis (tidak dari form)
+        $ipk = $request->ipk;
+
+        // VALIDASI
+        if ($ipk < 3.0) {
+            return back()->with('error', "Maaf, IPK Anda ($ipk) belum memenuhi syarat minimal 3.0");
+        }
 
         if ($request->hasFile('berkas')) {
             $validated['berkas'] = $request->file('berkas')->store('berkas', 'public');
@@ -42,6 +48,7 @@ class PendaftaranController extends Controller
 
         return redirect()->route('daftar.hasil');
     }
+
 
     public function hasil()
     {

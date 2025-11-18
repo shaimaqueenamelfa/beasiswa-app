@@ -74,6 +74,7 @@
 
     <x-navbar />
 
+
     <div class="pt-32 px-4 pb-20">
         <div class="max-w-2xl mx-auto">
             <div class="bg-white rounded-xl shadow-2xl shadow-blue-200/50 overflow-hidden mb-8" data-aos="fade-down">
@@ -99,6 +100,20 @@
                         <p class="text-sm mt-1">IPK minimal **3.0** harus terpenuhi untuk dapat mendaftar beasiswa.</p>
                     </div>
                 </div>
+
+                @if (session('error'))
+                    <div class="alert-box alert-error">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <div>
+                            <p class="font-bold text-sm">Tidak Memenuhi Syarat</p>
+                            <p class="text-sm mt-1">{{ session('error') }}</p>
+                        </div>
+                    </div>
+                @endif
 
                 <form id="beasiswa-form" action="/daftar" method="POST" enctype="multipart/form-data"
                     class="space-y-6">
